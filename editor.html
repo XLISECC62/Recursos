@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Permanent+Marker&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #02029C;
+      --verde: #00380f;
+      --burdeo: #8B0000;
+      --azul-oscuro: #001c4b;
+    }
+
+    body {
+      background-image: linear-gradient(to left, var(--azul-oscuro) 40%, var(--azul) 70%);
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .editor-box {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .toolbar button {
+      margin-right: 10px;
+    }
+
+    .output-box {
+      white-space: pre-wrap;
+    }
+
+    .color-burdeo {
+      color: #800000;
+    }
+
+    .color-azul {
+      color: #00008B;
+    }
+
+    .permanent-marker-regular {
+      font-family: "Permanent Marker", cursive;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 🔹 Cajas de edición seguras */
+    #pregunta,
+    #correccion {
+      background-color: #f9f9f9;
+      color: #000;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 0.75rem;
+      min-height: 100px;
+      max-height: 200px;        /* límite visual */
+      overflow-y: auto;         /* scroll si se pasa */
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    #pregunta a,
+    #correccion a {
+      color: #0044cc;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* 🔹 Asegurar que las preguntas en la lista no rompan diseño */
+    .list-group-item {
+      white-space: normal;
+      word-wrap: break-word;
+    }
+
+    .list-group-item small {
+      display: block;
+      color: #333;
+      margin-top: 4px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 class="mb-4 text-center permanent-marker-regular">Crea tus preguntas</h2>
+    <div class="d-flex justify-content-end mb-3">
+      <a href="index.html" class="btn btn-primary">Evalúate</a>
+
+    </div>
+
+    <!-- Nombre del proyecto -->
+    <div class="editor-box">
+      <label class="form-label">Nombre del Proyecto:</label>
+      <input type="text" id="nombreProyecto" class="form-control mb-3" placeholder="Escribe un nombre para el proyecto"
+        oninput="actualizarTitulo()">
+      <h5 id="tituloProyecto" class="text-center text-primary mb-4"></h5>
+
+      <label class="form-label">Pregunta:</label>
+      <div class="toolbar mb-2">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="formatText('bold')">Negrita</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="applyColor('burdeo')">Burdeos</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="applyColor('azul')">Azul oscuro</button>
+        <button type="button" class="btn btn-sm btn-success" onclick="insertLink()">Enlace</button>
+      </div>
+      <div id="pregunta" contenteditable="true" class="form-control mb-3"></div>
+
+      <label class="form-label">Tipo de pregunta:</label>
+      <select id="tipo" class="form-select mb-3">
+        <option value="test">Test (Verdadero/Falso)</option>
+        <option value="desarrollo">Desarrollo</option>
+      </select>
+
+      <div id="respuesta-box">
+        <label class="form-label">Respuesta correcta (solo para test):</label>
+        <select id="respuesta" class="form-select mb-3">
+          <option value="Verdadero">Verdadero</option>
+          <option value="Falso">Falso</option>
+        </select>
+      </div>
+
+      <label class="form-label">Texto de corrección / respuesta:</label>
+      <div id="correccion" contenteditable="true" class="form-control mb-3"></div>
+
+      <button class="btn btn-success" onclick="agregarPregunta()">Agregar Pregunta</button>
+    </div>
+
+    <h4>Preguntas agregadas:</h4>
+    <ul id="lista" class="list-group mb-4"></ul>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-warning" onclick="exportarJSON()">Exportar a JSON</button>
+      <button class="btn btn-danger" onclick="eliminarTodas()">Eliminar Todas</button>
+    </div>
+  </div>
+
+  <script>
+    let preguntas = [];
+
+    window.onload = function () {
+      const guardadas = localStorage.getItem("preguntas");
+      if (guardadas) {
+        preguntas = JSON.parse(guardadas);
+        renderLista();
+      }
+    };
+
+    function guardarLocal() {
+      localStorage.setItem("preguntas", JSON.stringify(preguntas));
+    }
+
+    function formatText(command) {
+      document.execCommand(command, false, null);
+    }
+
+    function applyColor(color) {
+      let hex = color === "burdeo" ? "#800000" : "#00008B";
+      document.execCommand("foreColor", false, hex);
+    }
+
+    function insertLink() {
+      let url = prompt("Introduce la URL:");
+      if (url) {
+        document.execCommand("createLink", false, url);
+        document.querySelectorAll("#pregunta a, #correccion a").forEach(a => a.setAttribute("target", "_blank"));
+      }
+    }
+
+    document.getElementById("tipo").addEventListener("change", function () {
+      document.getElementById("respuesta-box").style.display = this.value === "test" ? "block" : "none";
+    });
+
+    function renderLista() {
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      preguntas.forEach((p, i) => {
+        let li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center";
+        li.innerHTML = `<span><strong>${p.text}</strong> → ${p.type === "test" ? p.answer : "Desarrollo"}<br><small>${p.correctText}</small></span>`;
+        let btn = document.createElement("button");
+        btn.className = "btn btn-sm btn-outline-danger";
+        btn.innerText = "Eliminar";
+        btn.onclick = () => eliminarPregunta(i);
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
+      actualizarTitulo();
+    }
+
+    function actualizarTitulo() {
+      let nombre = document.getElementById("nombreProyecto").value.trim();
+      let titulo = nombre ? `${nombre} ${preguntas.length}x` : "";
+      document.getElementById("tituloProyecto").innerText = titulo;
+    }
+
+    function agregarPregunta() {
+      let texto = document.getElementById("pregunta").innerHTML.trim();
+      let tipo = document.getElementById("tipo").value;
+      let respuesta = document.getElementById("respuesta").value;
+      let correccion = document.getElementById("correccion").innerHTML.trim();
+
+      if (!texto) {
+        alert("Escribe una pregunta.");
+        return;
+      }
+
+      let nuevaPregunta = (tipo === "test")
+        ? { type: "test", text: texto, answer: respuesta, correctText: correccion }
+        : { type: "desarrollo", text: texto, correctText: correccion };
+
+      preguntas.push(nuevaPregunta);
+      guardarLocal();
+      renderLista();
+
+      document.getElementById("pregunta").innerHTML = "";
+      document.getElementById("correccion").innerHTML = "";
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function eliminarPregunta(index) {
+      preguntas.splice(index, 1);
+      guardarLocal();
+      renderLista();
+    }
+
+    function eliminarTodas() {
+      if (confirm("¿Seguro que quieres eliminar todas las preguntas?")) {
+        preguntas = [];
+        guardarLocal();
+        renderLista();
+      }
+    }
+
+    function exportarJSON() {
+      let nombreProyecto = document.getElementById("nombreProyecto").value.trim() || "preguntas";
+      let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(preguntas, null, 2));
+      let dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `${nombreProyecto}_${preguntas.length}x.json`);
+      dlAnchor.click();
+    }
+
+    function preventDefaultActions(event) {
+      event.preventDefault();
+    }
+
+ 
+  </script>
+</body>
+</html>
