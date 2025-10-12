@@ -184,7 +184,11 @@
     }
 
     .drive-link img {
-      margin-top: 20px;
+      display: flex;
+      margin: 0 auto;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
       border-radius: 10px;
       transition: transform 0.3s ease;
     }
@@ -377,9 +381,15 @@
       }
     }
 
-    #frases{
+    #frases {
       font-size: 2px;
       max-width: 1rem;
+    }
+
+    .imagen1 {
+
+      margin-top: 1rem;
+      border-radius: 3rem;
     }
   </style>
 
@@ -420,85 +430,99 @@
     <main class="container mt-4">
       <h1 class="permanent-marker-regular">XLI Sección 62</h1>
       <div id="upload-area" class="text-center mb-4">
-        <input type="file" id="jsonFile" accept=".json" class="form-control mb-2" style="max-width:400px; margin:auto;">
         <small class="text-light">Sube las preguntas</small>
-        <div class="drive-link">
-          <a href="https://drive.google.com/drive/folders/1RtiBhPh2NhoF2JRccqJZ9Q1eZG9Ect7H?usp=drive_link"
-            target="_blank">
-            <img class="imagen" width="200px" height="170px"
-              src="https://www.policia.es/img/especialidades/divisa_p.png" alt="Drive">
-          </a>
-          <div id="frase-animo" class="text-center mt-2 frases" >
-</div>
-        </div>
+        <input type="file" id="jsonFile" accept=".json" class="form-control mb-2" style="max-width:400px; margin:auto;">
+        <br>
+
+        <section>
+
+          <div class="drive-link">
+
+            <a href="https://notebooklm.google.com/?utm_source=1pnlm&utm_medium=web&utm_campaign=nlm_site_home_cta&utm_smc=1pnlm_web_nlm_site_home_cta&utm_content=&_gl=1*jncdzd*_ga*MTQ5NjEyMzgyMC4xNzYwMTk4Mjcx*_ga_W0LDH41ZCB*czE3NjAyNjI4NTkkbzMkZzAkdDE3NjAyNjI4NTkkajYwJGwwJGgw"
+              target="_blank">
+              <img class="imagen1" width="90px" height="60px"
+                src="https://img.freepik.com/vector-premium/bandera-espana-blanco-negro_395514-131.jpg" alt="Drive">
+            </a>
+            
+            <a href="https://drive.google.com/drive/folders/1RtiBhPh2NhoF2JRccqJZ9Q1eZG9Ect7H?usp=drive_link"
+              target="_blank">
+              <img class="imagen" width="200px" height="170px"
+                src="https://www.policia.es/img/especialidades/divisa_p.png" alt="Drive">
+            </a>
+
+
+            <div id="frase-animo" class="text-center mt-2 frases">
+            </div>
+        </section>
       </div>
+  </div>
 
-      <div id="flashcards-container"></div>
+  <div id="flashcards-container"></div>
 
-      <div id="progress-section">
-        <div class="d-flex justify-content-center mt-3 gap-3">
-          <button id="prev-btn" class="btn btn-secondary">Anterior</button>
-          <button id="next-btn" class="btn btn-primary">Siguiente</button>
-        </div>
-        <div id="progress-bar">
-          <div id="progress-fill"></div>
-        </div>
-        <div id="card-status" class="d-flex justify-content-center mt-2">
-          <span id="current-card"></span> / <span id="total-cards"></span>
-        </div>
-        <!-- 🔴 Cuadritos de navegación -->
-        <div id="card-navigation" class="d-flex flex-wrap justify-content-center mt-3 gap-2"></div>
-      </div>
+  <div id="progress-section">
+    <div class="d-flex justify-content-center mt-3 gap-3">
+      <button id="prev-btn" class="btn btn-secondary">Anterior</button>
+      <button id="next-btn" class="btn btn-primary">Siguiente</button>
+    </div>
+    <div id="progress-bar">
+      <div id="progress-fill"></div>
+    </div>
+    <div id="card-status" class="d-flex justify-content-center mt-2">
+      <span id="current-card"></span> / <span id="total-cards"></span>
+    </div>
+    <!-- 🔴 Cuadritos de navegación -->
+    <div id="card-navigation" class="d-flex flex-wrap justify-content-center mt-3 gap-2"></div>
+  </div>
 
-      <div id="result-container" class="text-center d-none mt-4">
-        <div style="max-width: 350px; margin:auto;">
-          <canvas id="chart"></canvas>
-          <h4 id="porcentaje" class="mt-3"></h4>
-        </div>
-      </div>
+  <div id="result-container" class="text-center d-none mt-4">
+    <div style="max-width: 350px; margin:auto;">
+      <canvas id="chart"></canvas>
+      <h4 id="porcentaje" class="mt-3"></h4>
+    </div>
+  </div>
 
-      <!-- Botón Flotante -->
-      <button id="todoBtn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-          fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="icon icon-tabler icons-tabler-outline icon-tabler-list-check">
-          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-          <path d="M3.5 5.5l1.5 1.5l2.5 -2.5" />
-          <path d="M3.5 11.5l1.5 1.5l2.5 -2.5" />
-          <path d="M3.5 17.5l1.5 1.5l2.5 -2.5" />
-          <path d="M11 6l9 0" />
-          <path d="M11 12l9 0" />
-          <path d="M11 18l9 0" />
-        </svg></button>
+  <!-- Botón Flotante -->
+  <button id="todoBtn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+      stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      class="icon icon-tabler icons-tabler-outline icon-tabler-list-check">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M3.5 5.5l1.5 1.5l2.5 -2.5" />
+      <path d="M3.5 11.5l1.5 1.5l2.5 -2.5" />
+      <path d="M3.5 17.5l1.5 1.5l2.5 -2.5" />
+      <path d="M11 6l9 0" />
+      <path d="M11 12l9 0" />
+      <path d="M11 18l9 0" />
+    </svg></button>
 
-      <!-- 📌 Ventana flotante -->
-      <div id="todoWindow">
-        <div
-          style="background: #078bff; padding: 10px; font-weight: bold; display:flex; justify-content: space-between; align-items: center;">
-          📌 Mis tareas
-          <button onclick="document.getElementById('todoWindow').style.display='none'"
-            class="btn btn-sm btn-light">✖</button>
-        </div>
+  <!-- 📌 Ventana flotante -->
+  <div id="todoWindow">
+    <div
+      style="background: #078bff; padding: 10px; font-weight: bold; display:flex; justify-content: space-between; align-items: center;">
+      📌 Mis tareas
+      <button onclick="document.getElementById('todoWindow').style.display='none'"
+        class="btn btn-sm btn-light">✖</button>
+    </div>
 
-        <div style="padding:10px; flex-grow:1; overflow-y:auto;" id="todoList"></div>
+    <div style="padding:10px; flex-grow:1; overflow-y:auto;" id="todoList"></div>
 
-        <div style="padding:10px; border-top:1px solid #000000;">
-          <input type="text" id="taskInput" class="form-control mb-2" placeholder="Nueva tarea..." autocomplete="off">
+    <div style="padding:10px; border-top:1px solid #000000;">
+      <input type="text" id="taskInput" class="form-control mb-2" placeholder="Nueva tarea..." autocomplete="off">
 
-          <select id="taskType" class="form-select mb-2">
-            <option value="prioritaria">Prioritarias</option>
-            <option value="secundaria">Secundarias</option>
-          </select>
-          <button onclick="addTask()" class="btn btn-warning w-100">Añadir</button>
-        </div>
-      </div>
+      <select id="taskType" class="form-select mb-2">
+        <option value="prioritaria">Prioritarias</option>
+        <option value="secundaria">Secundarias</option>
+      </select>
+      <button onclick="addTask()" class="btn btn-warning w-100">Añadir</button>
+    </div>
+  </div>
 
 
-    </main>
+  </main>
   </div>
 
   <script>
 
- 
+
 
     document.getElementById('login-btn').addEventListener('click', () => {
       const password = document.getElementById('password').value;
@@ -899,142 +923,142 @@
     });
 
 
-const frases = [
-  "La mejor venganza es ser diferente a quien causó el daño. Siempre debemos ser fieles a nuestra forma de ser, con ella podemos lograr todo lo que nos propongamos. - Marco Aurelio",
-  "Haz cada cosa en la vida como si fuera lo último que hagas. Debemos vivir nuestra vida al máximo y poniendo todo nuestro empeño en aquello que realicemos. - Marco Aurelio",
-  "Cuando te levantes por la mañana, piensa en el privilegio de vivir: respirar, pensar, disfrutar, amar. Somos muy afortunados por disfrutar la vida que tenemos, debemos saber dar gracias por ella. - Marco Aurelio",
-  "Hace falta muy poco para tener una vida feliz; está todo dentro de ti, en tu forma de pensar. Podemos ser felices o infelices, eso depende solo de nosotros mismos y de nuestra propia actitud. - Marco Aurelio",
-  "Todo lo que escuchamos es una opinión, no un hecho. Todo lo que vemos es una perspectiva, no la verdad. La verdad absoluta es muy difícil de encontrar, siempre pueden existir matices de los que no sabemos nada. - Marco Aurelio",
-  "Tranquilo a la vez que resuelto, alegre a la par que consistente, es el hombre que en todo sigue la razón. Nuestra mente puede ser nuestra gran aliada o nuestra gran detractora, debemos saber cómo usarla correctamente. - Marco Aurelio",
-  "Aquello que no es bueno para la colmena, no puede ser bueno para las abejas. Si algo no es bueno para la sociedad, para nosotros tampoco lo será. - Marco Aurelio",
-  "No gastes más tiempo argumentando acerca de lo que debe ser un buen hombre. Sé uno. Con nuestras propias acciones podemos empezar a cambiar la sociedad en la que nos encontramos. - Marco Aurelio",
-  "La pérdida no es otra cosa que un cambio, y el cambio es el deleite de la naturaleza. La naturaleza siempre cambia y evoluciona, esta no se detiene por nada ni nadie. - Marco Aurelio",
-  "Cuánto tiempo ahorra el que no se da la vuelta para ver lo que su vecino dice, hace o piensa. Efectivamente no nos deben importar los pensamientos de nuestros vecinos, deben importarnos y preocuparnos únicamente los nuestros. - Marco Aurelio",
-  "En ningún lugar puede un hombre encontrar un retiro más tranquilo e imperturbable que en su propia alma. Para poder entender el mundo que nos rodea, debemos conocernos a nosotros mismos. La meditación puede ayudarnos a conectar con nuestros pensamientos. - Marco Aurelio",
-  "El orden universal y el orden personal no son otra cosa que diferentes expresiones y manifestaciones de un principio común fundamental. Todos vivimos nuestras vidas bajo las mismas normas universales, estas son comunes a todos los seres vivos. - Marco Aurelio",
-  "Un hombre noble se compara y estima a sí mismo por una idea que es superior a él; un hombre mezquino, por una inferior a sí mismo. El primero produce aspiración; el otro ambición, que es a lo que un hombre vulgar aspira. Nuestras ideas dictaminan en gran medida la persona en la que nos convertiremos, somos súbditos de nuestras propias ideas. - Marco Aurelio",
-  "Observa constantemente todas aquellas cosas que toman lugar por el cambio, y acostúmbrate a pensar que nada ama tanto la naturaleza del universo como cambiar las cosas existentes y crear nuevas cosas semejantes. Con el pasar del tiempo todo a nuestro alrededor cambia y nosotros debemos cambiar también, sabernos adaptar al momento. - Marco Aurelio",
-  "Comenzar es la mitad del trabajo, comienza nuevamente con la mitad restante, y habrás terminado. Esta cita nos recuerda mucho al famoso refrán: el caminar todo es empezar. - Marco Aurelio",
-  "El que vive en armonía consigo mismo vive en armonía con el Universo. Cuando estamos en paz con nosotros mismos, irremediablemente también lo estaremos con lo que nos rodea. - Marco Aurelio",
-  "Deberás de convertirte en un anciano con la suficiente antelación si deseas ser un viejo mucho tiempo. Cuanto antes maduremos antes tomaremos mejores decisiones en nuestra vida. - Marco Aurelio",
-  "Muchas veces me he preguntado cómo es que cada hombre se ama más a sí mismo que al resto de los hombres, pero a pesar de todo le da menos valor a las propias opiniones de sí mismo que a las opiniones de otros. Debemos defender nuestras propias ideas y no infravalorarlas, somos tan inteligentes como cualquier otro. - Marco Aurelio",
-  "No permitas que tu mente se enajene de las cosas que tienes, sino de las que careces. Para poder avanzar en la vida debemos tener objetivos claros, estos deben guiar nuestras acciones. - Marco Aurelio",
-  "El valor de un hombre no es más grande que sus ambiciones. La ambición puede llevarnos muy lejos en la vida, con ella podemos tener la motivación necesaria para alcanzar grandes logros. Por el contrario, la ambición desmesurada puede traernos también graves consecuencias. - Marco Aurelio",
-  "Si estás molesto por una causa externa, el dolor no se debe a la causa en sí misma, sino al valor que tú le das. Y tienes el poder de revocar ese valor. No debemos dar demasiada importancia a situaciones externas que poco o nada tienen que ver con nosotros. - Marco Aurelio",
-  "Si alguien es capaz de mostrarme que lo que pienso o hago no es correcto, cambiaré con gusto, puesto que busco la verdad y nunca nadie ha sido herido por la verdad. La persona que se estanca en la ignorancia es la que sale herida. Valorar las opiniones de los demás puede ayudarnos mucho en nuestra vida. - Marco Aurelio",
-  "Si no es correcto, no lo hagas. Si no es verdad, no lo digas. Un gran consejo que el emperador Marco Aurelio nos deja para la posteridad. - Marco Aurelio",
-  "Cada vez que estés a punto de señalar un defecto en otra persona, hazte la siguiente pregunta: ¿Qué defecto en mí se parece al que estoy a punto de criticar? Todos tenemos algún defecto. - Marco Aurelio",
-  "La primera regla es mantener el espíritu en calma. La segunda es ver las cosas frente a frente y saber qué son. Cuando afrontamos cualquier situación con calma, podremos valorar mucho mejor nuestra acción de respuesta. - Marco Aurelio",
-  "Empieza cada día diciéndote: Hoy me encontraré con interferencias, ingratitud, insolencia, deslealtad, mala voluntad y egoísmo, todo ello debido a la ignorancia de los ofendedores, que no distinguen el bien del mal. Pero yo he visto la belleza del bien y la fealdad del mal, y reconozco que el malhechor tiene una naturaleza semejante a la mía, no la misma sangre pero sí la misma mente. Por eso, no puede herirme. - Marco Aurelio",
-  "Mira hacia el pasado, con sus imperios cambiantes que se alzaron y cayeron, y serás capaz de prever el futuro. La historia nos enseña qué errores no debemos cometer, de ella podemos aprender grandes lecciones. - Marco Aurelio",
-  "No sueñes con las cosas que no tienes, más bien reconoce las bendiciones de las cosas que sí posees. Luego, recuerda agradecido cómo estarías de ansioso si tus posesiones no fueran tuyas. Saber valorar todo aquello que tenemos puede ayudarnos a ser mucho más felices. - Marco Aurelio",
-  "La perfección del carácter es esto: vivir cada día como si fuese el último, sin apresurarse, sin apatía, sin pretensiones. Una gran lección que nos anima a vivir nuestra vida con la máxima plenitud. - Marco Aurelio",
-  "Las personas estamos capacitadas naturalmente para soportar todo lo que nos sucede. Somos capaces de afrontar todo aquello con lo que la vida nos golpea, somos fuertes y podemos llevar a cabo todo lo que nos propongamos. - Marco Aurelio",
-  "Lleva una buena vida. Si hay dioses y son justos, no se preocuparán por qué tan devoto fuiste. En cambio, te darán la bienvenida basándose en las virtudes que has tenido en vida. Si hay dioses pero son injustos, entonces no te gustaría alabarlos. Si no hay dioses, simplemente tu vida habrá terminado pero habrá sido noble y tu recuerdo vivirá en las memorias de los que amas. - Marco Aurelio",
-  "Los humanos existen por el bien de los demás. Así que o les enseñas o aprendes a soportarlos. Sabernos entender con quienes nos rodean puede resultar complicado, pero es algo que sin duda debemos hacer. - Marco Aurelio",
-  "Haz lo que debas hacer. Incluso si te desarmas, la mayoría de las personas seguirán haciendo las mismas cosas. Debemos ser consecuentes con nuestros principios. - Marco Aurelio",
-  "Acepta lo que venga tejido en el patrón de tu destino, pues... ¿Qué podría ser más adecuado para satisfacer tus necesidades? Creer en el destino es algo que podemos hacer o no en nuestra vida. - Marco Aurelio",
-  "Si algún hombre me odia, ese es su problema. Mi única preocupación es no hacer o decir nada que merezca ese odio. No podemos cambiar lo que los demás sienten por nosotros, pero podemos actuar de una forma más positiva. - Marco Aurelio",
-  "Nuestra vida es lo que nuestros pensamientos crean. Nuestros pensamientos determinan en gran medida nuestras acciones y estas acciones dirigen nuestro porvenir. - Marco Aurelio",
-  "Lo que es realmente hermoso no necesita más nada. Cuando algo es bello de por sí no debemos intentar cambiarlo. - Marco Aurelio",
-  "La felicidad de los que quieren ser populares depende de los demás. La felicidad de los que buscan placer fluctúa con el humor que está fuera de su control. Sin embargo, la felicidad de los sabios viene de sus actos. Alcanzar la felicidad depende de nosotros mismos y de las decisiones que tomamos en la vida. - Marco Aurelio",
-  "La vida es una opinión. Todo en la vida comienza desde nuestra propia opinión. Nuestra opinión nos dice quiénes somos en la sociedad. - Marco Aurelio",
-  "Tus días están contados. Úsalos para abrir las ventanas de tu alma y que entre el sol. Si no lo haces, el sol se pondrá en horizonte y tú con él. Solo tenemos una oportunidad de vivir nuestra vida, no debemos dejar de hacer nada que nos apasione. - Marco Aurelio",
-  "¿Es tu reputación lo que te molesta? Pero mira lo rápido que somos olvidados. El abismo del tiempo eterno se traga todo. Las personas que nos aplauden, qué caprichosas son. Nuestros actos los deben dirigir nuestros principios, no las felicitaciones de terceros. - Marco Aurelio",
-  "Que algo te parezca difícil, no quiere decir que nadie más sea capaz de lograrlo. Siempre existe alguien más fuerte y más rápido que tú, el ser humano es maravilloso y capaz de alcanzar grandes metas. - Marco Aurelio",
-  "No pierdas el tiempo especulando sobre lo que hacen tus vecinos, a menos que sea para beneficio mutuo. Preguntarse qué están haciendo y por qué lo hacen, qué dicen, piensan o planean te distrae y simboliza perder la oportunidad de hacer otras tareas. - Marco Aurelio",
-  "Está en tu poder retraerte cada vez que lo desees. La tranquilidad perfecta consiste en el orden de la mente, el reino que te pertenece. Sumergirnos en nuestra mente nos puede ayudar a ordenar nuestras ideas, debemos saber tomarnos nuestro tiempo. - Marco Aurelio",
-  "Vuelve a tus sentidos, regresa, despierta otra vez. Ahora que te has dado cuenta de que lo que te molestaba sólo era un sueño, mira la 'realidad' como ves tus sueños. El mundo de los sueños puede ser muy diferente a nuestra realidad. - Marco Aurelio",
-  "Qué ridículo y qué extraño es sorprenderse de las cosas que pasan en la vida. Cada nuevo día es una nueva oportunidad para sorprendernos, la vida siempre nos enseña cosas nuevas. - Marco Aurelio",
-  "Sólo haz lo correcto. Lo demás no importa. Caliente o frío. Cansado o descansado. Despreciado y honrado. Muerto u ocupado con otras tareas. Debemos vivir nuestra vida de la forma más correcta y honesta posible. - Marco Aurelio",
-  "Siempre tienes la opción de no opinar al respecto. No hay necesidad de molestar tu alma por cosas que no puedes controlar. Déjalas en paz. - Marco Aurelio",
-  "Piensa que estás muerto. Ya has vivido tu vida. Ahora aprovecha lo que te queda de ella y vívela como se debería. Lo que no transmite luz, crea su propia oscuridad. - Marco Aurelio",
-  "El eco de lo que hacemos ahora, resuena en la eternidad. - Marco Aurelio",
-  "Sólo eres un alma que lleva un cadáver a cuestas. - Marco Aurelio",
-  "No actúes como si fueras a vivir por diez mil años. La muerte te acecha. Mientras vivas, mientras sea posible, sé bueno. - Marco Aurelio",
-  "Cuando otra persona te culpa o te odia, o las personas te critican, ve hacia sus almas, penetra en las profundidades y observa qué clase de personas son. Te darás cuenta de que no debes atormentarte pensando en lo que los demás creen de ti. - Marco Aurelio",
-  "El objeto de la vida no es estar en el lado de la mayoría, sino escapar de formar parte de los insensatos. - Marco Aurelio",
-  "No dejes que el futuro te moleste. Te encontrarás con él, si debes hacerlo, con las mismas armas racionales con las que estás armado para luchar contra el presente. - Marco Aurelio",
-  "Acepta las cosas a las que el destino te ata y ama a las personas que el destino te trae, pero hazlo con todo tu corazón. - Marco Aurelio",
-  "Piensa en la belleza de la vida. Mira las estrellas y mírate corriendo detrás de ellas. - Marco Aurelio",
-  "Todo es en cierto modo, bello, es bello por sí mismo y no pide nada más allá de sí mismo. El elogio no es parte de sí mismo, en consecuencia ni se empeora ni se mejora aquello que se alaba. - Marco Aurelio",
-  "La capacidad natural sin educación, más a menudo ha elevado a un hombre a la gloria y a la virtud, que la educación sin la capacidad natural. La educación nos aporta herramientas que debemos aprender, nadie nace educado por sí solo. - Marco Aurelio",
-  "La felicidad de tu vida depende de la calidad de tus pensamientos; por lo tanto actúa como corresponde, y ten cuidado de no entretenerte en nociones inadecuadas para la virtud y la naturaleza razonable. - Marco Aurelio",
-  "El arte de la vida es más parecido a luchar que a bailar. - Marco Aurelio",
-  "El tiempo es una especie de río de acontecimientos y fuerte es su caudal; tan pronto como algo es traído a la vista, es arrastrado y otra cosa toma su lugar. - Marco Aurelio",
-  "Todo lo que pasa, sucede como debería, y si observas cuidadosamente, encontrarás que esto es así. - Marco Aurelio",
-  "Nada tiene tanto poder para ampliar la mente que la capacidad de investigar de manera sistemática y real todo lo que es susceptible de observación en la vida. - Marco Aurelio",
-  "Estamos demasiado acostumbrados a atribuir a una sola causa lo que es el producto de varias, y la mayoría de nuestras controversias proceden de eso. - Marco Aurelio",
-  "Rechaza tu sentido de prejuicio y el prejuicio por sí solo desaparecerá. - Marco Aurelio",
-  "La vida no es buena ni mala, sino un lugar para el bien y el mal. - Marco Aurelio",
-  "La única riqueza que conservarás para siempre es la riqueza que has obsequiado. - Marco Aurelio",
-  "Para entender la verdadera calidad de las personas, debes mirar dentro de sus mentes, examinar sus ocupaciones y aversiones. - Marco Aurelio",
-  "Debemos hacer el bien a los demás tan naturalmente como un caballo corre, una abeja hace miel o una viña da uvas. - Marco Aurelio",
-  "La adversidad no es una desgracia, antes bien, el sufrirla con grandeza de ánimo es una dicha. - Marco Aurelio",
-  "No desprecies la muerte, sino acéptala de buen agrado, porque forma parte de lo establecido. - Marco Aurelio",
-  "Recibe sin orgullo, despréndete sin apego. - Marco Aurelio",
-  "Si te afliges por alguna causa externa, no es ella lo que te importuna, sino el juicio que tú haces de ella. Y borrar este juicio, de ti depende. - Marco Aurelio",
-  "Los deseos conducen a la permanente preocupación y decepción, ya que todo lo que se desea de este mundo es miserable y corrupto. - Marco Aurelio",
-  "Concibe sin cesar el mundo como un ser viviente único, que contiene una sola sustancia y un alma única, y cómo todo se refiere a una sola facultad de percibir, la suya, y cómo todo lo hace con un solo impulso, y cómo todo es responsable solidariamente de todo lo que acontece, y cuál es la trama y contextura. - Marco Aurelio",
-  "Te queda muy poco tiempo de vida. Vive, pues, como en una montaña, ya que importa poco vivir aquí o allá si se vive en el mundo como en una ciudad. - Marco Aurelio",
-  "La muerte, como el nacimiento, es un misterio de la naturaleza, combinación de ciertos elementos (y disolución) en ellos mismos. - Marco Aurelio",
-  "Te embarcaste, surcaste mares, atracaste: ¡desembarca! - Marco Aurelio",
-  "Mira bien dentro de ti. Allí está la fuente del bien, jamás exhausta si la vas ahondando. - Marco Aurelio",
-  "El universo cambia; nuestra vida es lo que nuestros pensamientos hacen de ella. - Marco Aurelio",
-  "No pienses que vas a fallar en el camino de la virtud; el éxito consiste en perseverar a pesar de las dificultades. - Marco Aurelio",
-  "Las cosas que tienes ahora no son las mismas que tanto deseabas en el pasado, pero las disfrutas igualmente. - Marco Aurelio",
-  "La perfección no es alcanzable, pero si perseguimos la excelencia, podemos acercarnos a ella. - Marco Aurelio",
-  "Solo el presente es nuestro, el pasado ha quedado atrás y el futuro aún no ha llegado. - Marco Aurelio",
-  "Cuanto más difícil es la lucha, más glorioso es el triunfo. - Marco Aurelio",
-  "La mente es como el agua, cuando está calmada, refleja el mundo con claridad. - Marco Aurelio",
-  "La alegría no está en las cosas, está en nosotros. - Marco Aurelio",
-  "El fracaso es una oportunidad para comenzar de nuevo con más inteligencia. - Marco Aurelio",
-  "La clave del cambio está en desatar tu potencial y dejar que sea tu acción la que hable por ti. - Marco Aurelio",
-  "No eres lo que te sucede, sino cómo respondes a lo que te sucede. - Marco Aurelio",
-  "La serenidad es el resultado de aceptar las cosas que no puedes cambiar y actuar con valor sobre las que sí puedes. - Marco Aurelio",
-  "No hay mejor lugar para encontrar fuerza que en tu propia alma, pues allí reside lo eterno. - Marco Aurelio",
-  "El sufrimiento muchas veces no proviene del hecho en sí, sino de la interpretación que hacemos de él. - Marco Aurelio",
-  "Sé tolerante con los demás y estricto contigo mismo. - Marco Aurelio",
-  "La mejor victoria es vencer sin combatir. Si somos lo suficientemente inteligentes no deberemos combatir para salir airosos de un problema. -Sun Tzu",
-  "Si utilizas al enemigo para derrotar al enemigo, serás poderoso en cualquier lugar a donde vayas. Saber enemistar a terceros nos puede hacer alcanzar la victoria sin mover ni un solo dedo. -Sun Tzu",
-  "Llévalos a un punto del que no puedan salir, y morirán antes de poder escapar. Sun Tzu nos habla sobre la importancia de rodear a nuestros enemigos. -Sun Tzu",
-  "Las armas son instrumentos fatales que solamente deben ser utilizadas cuando no hay otra alternativa. Para alcanzar la victoria no siempre será necesario el uso de la fuerza bruta. -Sun Tzu",
-  "Cuando se está cerca, se debe parecer lejos, cuando se está lejos, se debe parecer cerca. Se muestran carnadas para incitar al enemigo. Se finge desorden y se lo aplasta. Debemos desorientar a nuestro enemigo para poder vencerlo. -Sun Tzu",
-  "Un ejército victorioso gana primero y entabla la batalla después; un ejército derrotado lucha primero e intenta obtener la victoria después. La actitud con la que lleguemos a la batalla determinará en gran medida nuestro éxito. -Sun Tzu",
-  "Si quieres fingir cobardía para conocer la estrategia de los adversarios, primero tienes que ser extremadamente valiente, porque sólo entonces puedes actuar como tímido de manera artificial. Fingir cobardía nos puede llevar hacia una muerte prematura, por ello se ha de ser muy valiente para utilizar esta táctica. -Sun Tzu",
-  "Haz que los adversarios vean como extraordinario lo que es ordinario para ti; haz que vean como ordinario lo que es extraordinario para ti. Saber jugar nuestras bazas es algo sumamente importante en la táctica militar.",
-  "Hay que comparar cuidadosamente el ejército opositor con el propio para saber dónde la fuerza es superabundante y dónde deficiente. Ver las flaquezas de nuestro adversario y poder ocultar las propias, nos permitirá alcanzar la victoria en el campo de batalla. -Sun Tzu",
-  "Lo supremo en el arte de la guerra consiste en someter al enemigo sin darle batalla. Mucho antes de que se lance la primera flecha, la guerra ya habrá comenzado.",
-  "La peor táctica es atacar a una ciudad. Asediar, acorralar a una ciudad sólo se lleva a cabo como último recurso. Las bajas civiles nunca son necesarias.",
-  "Si tus fuerzas están en orden mientras que las suyas están inmersas en el caos, si tú y tus fuerzas están con ánimo y ellos desmoralizados, entonces, aunque sean más numerosos, puedes entrar en batalla. Si tus soldados, tus fuerzas, tu estrategia y tu valor son menores que las de tu adversario, entonces debes retirarte y buscar una salida. -Sun Tzu",
-  "Maniobrar con un ejército es ventajoso. Maniobrar con una multitud indisciplinada, es peligroso. Para poder dirigir un ejército en el campo de batalla, este debe haber sido disciplinado anteriormente. -Sun Tzu",
-  "Los generales que conocen las variables posibles para aprovecharse del terreno saben cómo manejar las fuerzas armadas. Si los generales no saben adaptarse de manera ventajosa, aunque conozcan el terreno, no pueden aprovecharse de él. -Sun Tzu",
-  "No presiones a un enemigo desesperado. Un animal agotado seguirá luchando, pues esa es la ley de la naturaleza. Debemos permitir a nuestros enemigos un camino de huida, pues se rendirán antes. -Sun Tzu",
-  "Para que perciban las ventajas de derrotar al enemigo, deben también obtener sus recompensas. Recompensar a nuestros soldados es vital para el buen funcionamiento de un ejército. -Sun Tzu",
-  "Hacerte invencible significa conocerte a ti mismo. Cuando conocemos nuestras carencias sabemos cómo corregirlas y aprovecharlas a nuestro favor. -Sun Tzu",
-  "Mantén a tus amigos cerca y a tus enemigos aún más cerca. Tener a nuestros amigos cerca nos permitirá conocerlos a fondo y detectar sus flaquezas. -Sun Tzu",
-  "La invencibilidad es una cuestión de defensa, la vulnerabilidad es una cuestión de ataque. Si sabemos defendernos jamás seremos derrotados. -Sun Tzu",
-  "Incluso la mejor espada si se deja sumergida en agua salada finalmente se oxidará. Con el pasar de los años todos perdemos nuestras cualidades en lo que a la guerra se refiere. -Sun Tzu",
-  "Cuando el enemigo esté relajado hazlo esforzarse. Cuando esté saciado, hazlo sentir hambre. Cuando esté asentado hazlo moverse. Sembrar el desconcierto en nuestro adversario le llevará a la derrota. -Sun Tzu",
-  "Lo que los antiguos llamaban un luchador astuto es aquel que no sólo gana, sino que resalta por ganar con sencillez. Una victoria rápida y sencilla es vista como más fulminante por los adversarios. -Sun Tzu",
-  "Rápido como el viento, silencioso como el bosque, raudo y devastador como el fuego, inmóvil como una montaña. Sun Tzu nos habla sobre las cualidades de cualquier buen ejército. -Sun Tzu",
-  "La oportunidad de asegurarnos contra la derrota está en nuestras propias manos, pero la oportunidad de derrotar al enemigo la provee él mismo. Todos podemos cerrarnos en banda durante una batalla, pero de esta forma nunca conseguiremos la victoria. -Sun Tzu",
-  "Mira por tus soldados como miras por un recién nacido; así estarán dispuestos a seguirte hasta los valles más profundos; cuida de tus soldados como cuidas de tus hijos y morirán gustosamente contigo. -Sun Tzu",
-  "Si tu enemigo se toma las cosas con tranquilidad, no le des tregua. Si sus fuerzas están unidas, sepáralas. Atácalo allí donde no esté preparado, aparece donde no te espere. Debemos anticiparnos al enemigo para que no pueda prever nuestros ataques. -Sun Tzu",
-  "Las ruedas de la justicia giran lentamente pero giran bien. La justicia más tarde o más temprano alcanza su objetivo. -Sun Tzu",
-  "Si envías refuerzos a todas partes, serás débil en todas partes. Utilizar nuestros soldados de forma eficaz es algo difícil. -Sun Tzu",
-  "Ganará quien sabe cuándo luchar y cuándo no luchar. Saber entablar las batallas es crucial; debemos luchar solo cuando las condiciones nos sean propicias. -Sun Tzu",
-  "Aquel que puede modificar sus tácticas en función de su oponente y así conseguir la victoria podrá ser llamado capitán nacido del cuerno del cielo. Sabernos adaptar a nuestros oponentes es fundamental. -Sun Tzu",
-  "Los buenos guerreros hacen que los adversarios vengan a ellos, y de ningún modo se dejan atraer fuera de su fortaleza. No debemos dejar que nuestros enemigos nos lleven a su terreno. -Sun Tzu"
-];
+    const frases = [
+      "La mejor venganza es ser diferente a quien causó el daño. Siempre debemos ser fieles a nuestra forma de ser, con ella podemos lograr todo lo que nos propongamos. - Marco Aurelio",
+      "Haz cada cosa en la vida como si fuera lo último que hagas. Debemos vivir nuestra vida al máximo y poniendo todo nuestro empeño en aquello que realicemos. - Marco Aurelio",
+      "Cuando te levantes por la mañana, piensa en el privilegio de vivir: respirar, pensar, disfrutar, amar. Somos muy afortunados por disfrutar la vida que tenemos, debemos saber dar gracias por ella. - Marco Aurelio",
+      "Hace falta muy poco para tener una vida feliz; está todo dentro de ti, en tu forma de pensar. Podemos ser felices o infelices, eso depende solo de nosotros mismos y de nuestra propia actitud. - Marco Aurelio",
+      "Todo lo que escuchamos es una opinión, no un hecho. Todo lo que vemos es una perspectiva, no la verdad. La verdad absoluta es muy difícil de encontrar, siempre pueden existir matices de los que no sabemos nada. - Marco Aurelio",
+      "Tranquilo a la vez que resuelto, alegre a la par que consistente, es el hombre que en todo sigue la razón. Nuestra mente puede ser nuestra gran aliada o nuestra gran detractora, debemos saber cómo usarla correctamente. - Marco Aurelio",
+      "Aquello que no es bueno para la colmena, no puede ser bueno para las abejas. Si algo no es bueno para la sociedad, para nosotros tampoco lo será. - Marco Aurelio",
+      "No gastes más tiempo argumentando acerca de lo que debe ser un buen hombre. Sé uno. Con nuestras propias acciones podemos empezar a cambiar la sociedad en la que nos encontramos. - Marco Aurelio",
+      "La pérdida no es otra cosa que un cambio, y el cambio es el deleite de la naturaleza. La naturaleza siempre cambia y evoluciona, esta no se detiene por nada ni nadie. - Marco Aurelio",
+      "Cuánto tiempo ahorra el que no se da la vuelta para ver lo que su vecino dice, hace o piensa. Efectivamente no nos deben importar los pensamientos de nuestros vecinos, deben importarnos y preocuparnos únicamente los nuestros. - Marco Aurelio",
+      "En ningún lugar puede un hombre encontrar un retiro más tranquilo e imperturbable que en su propia alma. Para poder entender el mundo que nos rodea, debemos conocernos a nosotros mismos. La meditación puede ayudarnos a conectar con nuestros pensamientos. - Marco Aurelio",
+      "El orden universal y el orden personal no son otra cosa que diferentes expresiones y manifestaciones de un principio común fundamental. Todos vivimos nuestras vidas bajo las mismas normas universales, estas son comunes a todos los seres vivos. - Marco Aurelio",
+      "Un hombre noble se compara y estima a sí mismo por una idea que es superior a él; un hombre mezquino, por una inferior a sí mismo. El primero produce aspiración; el otro ambición, que es a lo que un hombre vulgar aspira. Nuestras ideas dictaminan en gran medida la persona en la que nos convertiremos, somos súbditos de nuestras propias ideas. - Marco Aurelio",
+      "Observa constantemente todas aquellas cosas que toman lugar por el cambio, y acostúmbrate a pensar que nada ama tanto la naturaleza del universo como cambiar las cosas existentes y crear nuevas cosas semejantes. Con el pasar del tiempo todo a nuestro alrededor cambia y nosotros debemos cambiar también, sabernos adaptar al momento. - Marco Aurelio",
+      "Comenzar es la mitad del trabajo, comienza nuevamente con la mitad restante, y habrás terminado. Esta cita nos recuerda mucho al famoso refrán: el caminar todo es empezar. - Marco Aurelio",
+      "El que vive en armonía consigo mismo vive en armonía con el Universo. Cuando estamos en paz con nosotros mismos, irremediablemente también lo estaremos con lo que nos rodea. - Marco Aurelio",
+      "Deberás de convertirte en un anciano con la suficiente antelación si deseas ser un viejo mucho tiempo. Cuanto antes maduremos antes tomaremos mejores decisiones en nuestra vida. - Marco Aurelio",
+      "Muchas veces me he preguntado cómo es que cada hombre se ama más a sí mismo que al resto de los hombres, pero a pesar de todo le da menos valor a las propias opiniones de sí mismo que a las opiniones de otros. Debemos defender nuestras propias ideas y no infravalorarlas, somos tan inteligentes como cualquier otro. - Marco Aurelio",
+      "No permitas que tu mente se enajene de las cosas que tienes, sino de las que careces. Para poder avanzar en la vida debemos tener objetivos claros, estos deben guiar nuestras acciones. - Marco Aurelio",
+      "El valor de un hombre no es más grande que sus ambiciones. La ambición puede llevarnos muy lejos en la vida, con ella podemos tener la motivación necesaria para alcanzar grandes logros. Por el contrario, la ambición desmesurada puede traernos también graves consecuencias. - Marco Aurelio",
+      "Si estás molesto por una causa externa, el dolor no se debe a la causa en sí misma, sino al valor que tú le das. Y tienes el poder de revocar ese valor. No debemos dar demasiada importancia a situaciones externas que poco o nada tienen que ver con nosotros. - Marco Aurelio",
+      "Si alguien es capaz de mostrarme que lo que pienso o hago no es correcto, cambiaré con gusto, puesto que busco la verdad y nunca nadie ha sido herido por la verdad. La persona que se estanca en la ignorancia es la que sale herida. Valorar las opiniones de los demás puede ayudarnos mucho en nuestra vida. - Marco Aurelio",
+      "Si no es correcto, no lo hagas. Si no es verdad, no lo digas. Un gran consejo que el emperador Marco Aurelio nos deja para la posteridad. - Marco Aurelio",
+      "Cada vez que estés a punto de señalar un defecto en otra persona, hazte la siguiente pregunta: ¿Qué defecto en mí se parece al que estoy a punto de criticar? Todos tenemos algún defecto. - Marco Aurelio",
+      "La primera regla es mantener el espíritu en calma. La segunda es ver las cosas frente a frente y saber qué son. Cuando afrontamos cualquier situación con calma, podremos valorar mucho mejor nuestra acción de respuesta. - Marco Aurelio",
+      "Empieza cada día diciéndote: Hoy me encontraré con interferencias, ingratitud, insolencia, deslealtad, mala voluntad y egoísmo, todo ello debido a la ignorancia de los ofendedores, que no distinguen el bien del mal. Pero yo he visto la belleza del bien y la fealdad del mal, y reconozco que el malhechor tiene una naturaleza semejante a la mía, no la misma sangre pero sí la misma mente. Por eso, no puede herirme. - Marco Aurelio",
+      "Mira hacia el pasado, con sus imperios cambiantes que se alzaron y cayeron, y serás capaz de prever el futuro. La historia nos enseña qué errores no debemos cometer, de ella podemos aprender grandes lecciones. - Marco Aurelio",
+      "No sueñes con las cosas que no tienes, más bien reconoce las bendiciones de las cosas que sí posees. Luego, recuerda agradecido cómo estarías de ansioso si tus posesiones no fueran tuyas. Saber valorar todo aquello que tenemos puede ayudarnos a ser mucho más felices. - Marco Aurelio",
+      "La perfección del carácter es esto: vivir cada día como si fuese el último, sin apresurarse, sin apatía, sin pretensiones. Una gran lección que nos anima a vivir nuestra vida con la máxima plenitud. - Marco Aurelio",
+      "Las personas estamos capacitadas naturalmente para soportar todo lo que nos sucede. Somos capaces de afrontar todo aquello con lo que la vida nos golpea, somos fuertes y podemos llevar a cabo todo lo que nos propongamos. - Marco Aurelio",
+      "Lleva una buena vida. Si hay dioses y son justos, no se preocuparán por qué tan devoto fuiste. En cambio, te darán la bienvenida basándose en las virtudes que has tenido en vida. Si hay dioses pero son injustos, entonces no te gustaría alabarlos. Si no hay dioses, simplemente tu vida habrá terminado pero habrá sido noble y tu recuerdo vivirá en las memorias de los que amas. - Marco Aurelio",
+      "Los humanos existen por el bien de los demás. Así que o les enseñas o aprendes a soportarlos. Sabernos entender con quienes nos rodean puede resultar complicado, pero es algo que sin duda debemos hacer. - Marco Aurelio",
+      "Haz lo que debas hacer. Incluso si te desarmas, la mayoría de las personas seguirán haciendo las mismas cosas. Debemos ser consecuentes con nuestros principios. - Marco Aurelio",
+      "Acepta lo que venga tejido en el patrón de tu destino, pues... ¿Qué podría ser más adecuado para satisfacer tus necesidades? Creer en el destino es algo que podemos hacer o no en nuestra vida. - Marco Aurelio",
+      "Si algún hombre me odia, ese es su problema. Mi única preocupación es no hacer o decir nada que merezca ese odio. No podemos cambiar lo que los demás sienten por nosotros, pero podemos actuar de una forma más positiva. - Marco Aurelio",
+      "Nuestra vida es lo que nuestros pensamientos crean. Nuestros pensamientos determinan en gran medida nuestras acciones y estas acciones dirigen nuestro porvenir. - Marco Aurelio",
+      "Lo que es realmente hermoso no necesita más nada. Cuando algo es bello de por sí no debemos intentar cambiarlo. - Marco Aurelio",
+      "La felicidad de los que quieren ser populares depende de los demás. La felicidad de los que buscan placer fluctúa con el humor que está fuera de su control. Sin embargo, la felicidad de los sabios viene de sus actos. Alcanzar la felicidad depende de nosotros mismos y de las decisiones que tomamos en la vida. - Marco Aurelio",
+      "La vida es una opinión. Todo en la vida comienza desde nuestra propia opinión. Nuestra opinión nos dice quiénes somos en la sociedad. - Marco Aurelio",
+      "Tus días están contados. Úsalos para abrir las ventanas de tu alma y que entre el sol. Si no lo haces, el sol se pondrá en horizonte y tú con él. Solo tenemos una oportunidad de vivir nuestra vida, no debemos dejar de hacer nada que nos apasione. - Marco Aurelio",
+      "¿Es tu reputación lo que te molesta? Pero mira lo rápido que somos olvidados. El abismo del tiempo eterno se traga todo. Las personas que nos aplauden, qué caprichosas son. Nuestros actos los deben dirigir nuestros principios, no las felicitaciones de terceros. - Marco Aurelio",
+      "Que algo te parezca difícil, no quiere decir que nadie más sea capaz de lograrlo. Siempre existe alguien más fuerte y más rápido que tú, el ser humano es maravilloso y capaz de alcanzar grandes metas. - Marco Aurelio",
+      "No pierdas el tiempo especulando sobre lo que hacen tus vecinos, a menos que sea para beneficio mutuo. Preguntarse qué están haciendo y por qué lo hacen, qué dicen, piensan o planean te distrae y simboliza perder la oportunidad de hacer otras tareas. - Marco Aurelio",
+      "Está en tu poder retraerte cada vez que lo desees. La tranquilidad perfecta consiste en el orden de la mente, el reino que te pertenece. Sumergirnos en nuestra mente nos puede ayudar a ordenar nuestras ideas, debemos saber tomarnos nuestro tiempo. - Marco Aurelio",
+      "Vuelve a tus sentidos, regresa, despierta otra vez. Ahora que te has dado cuenta de que lo que te molestaba sólo era un sueño, mira la 'realidad' como ves tus sueños. El mundo de los sueños puede ser muy diferente a nuestra realidad. - Marco Aurelio",
+      "Qué ridículo y qué extraño es sorprenderse de las cosas que pasan en la vida. Cada nuevo día es una nueva oportunidad para sorprendernos, la vida siempre nos enseña cosas nuevas. - Marco Aurelio",
+      "Sólo haz lo correcto. Lo demás no importa. Caliente o frío. Cansado o descansado. Despreciado y honrado. Muerto u ocupado con otras tareas. Debemos vivir nuestra vida de la forma más correcta y honesta posible. - Marco Aurelio",
+      "Siempre tienes la opción de no opinar al respecto. No hay necesidad de molestar tu alma por cosas que no puedes controlar. Déjalas en paz. - Marco Aurelio",
+      "Piensa que estás muerto. Ya has vivido tu vida. Ahora aprovecha lo que te queda de ella y vívela como se debería. Lo que no transmite luz, crea su propia oscuridad. - Marco Aurelio",
+      "El eco de lo que hacemos ahora, resuena en la eternidad. - Marco Aurelio",
+      "Sólo eres un alma que lleva un cadáver a cuestas. - Marco Aurelio",
+      "No actúes como si fueras a vivir por diez mil años. La muerte te acecha. Mientras vivas, mientras sea posible, sé bueno. - Marco Aurelio",
+      "Cuando otra persona te culpa o te odia, o las personas te critican, ve hacia sus almas, penetra en las profundidades y observa qué clase de personas son. Te darás cuenta de que no debes atormentarte pensando en lo que los demás creen de ti. - Marco Aurelio",
+      "El objeto de la vida no es estar en el lado de la mayoría, sino escapar de formar parte de los insensatos. - Marco Aurelio",
+      "No dejes que el futuro te moleste. Te encontrarás con él, si debes hacerlo, con las mismas armas racionales con las que estás armado para luchar contra el presente. - Marco Aurelio",
+      "Acepta las cosas a las que el destino te ata y ama a las personas que el destino te trae, pero hazlo con todo tu corazón. - Marco Aurelio",
+      "Piensa en la belleza de la vida. Mira las estrellas y mírate corriendo detrás de ellas. - Marco Aurelio",
+      "Todo es en cierto modo, bello, es bello por sí mismo y no pide nada más allá de sí mismo. El elogio no es parte de sí mismo, en consecuencia ni se empeora ni se mejora aquello que se alaba. - Marco Aurelio",
+      "La capacidad natural sin educación, más a menudo ha elevado a un hombre a la gloria y a la virtud, que la educación sin la capacidad natural. La educación nos aporta herramientas que debemos aprender, nadie nace educado por sí solo. - Marco Aurelio",
+      "La felicidad de tu vida depende de la calidad de tus pensamientos; por lo tanto actúa como corresponde, y ten cuidado de no entretenerte en nociones inadecuadas para la virtud y la naturaleza razonable. - Marco Aurelio",
+      "El arte de la vida es más parecido a luchar que a bailar. - Marco Aurelio",
+      "El tiempo es una especie de río de acontecimientos y fuerte es su caudal; tan pronto como algo es traído a la vista, es arrastrado y otra cosa toma su lugar. - Marco Aurelio",
+      "Todo lo que pasa, sucede como debería, y si observas cuidadosamente, encontrarás que esto es así. - Marco Aurelio",
+      "Nada tiene tanto poder para ampliar la mente que la capacidad de investigar de manera sistemática y real todo lo que es susceptible de observación en la vida. - Marco Aurelio",
+      "Estamos demasiado acostumbrados a atribuir a una sola causa lo que es el producto de varias, y la mayoría de nuestras controversias proceden de eso. - Marco Aurelio",
+      "Rechaza tu sentido de prejuicio y el prejuicio por sí solo desaparecerá. - Marco Aurelio",
+      "La vida no es buena ni mala, sino un lugar para el bien y el mal. - Marco Aurelio",
+      "La única riqueza que conservarás para siempre es la riqueza que has obsequiado. - Marco Aurelio",
+      "Para entender la verdadera calidad de las personas, debes mirar dentro de sus mentes, examinar sus ocupaciones y aversiones. - Marco Aurelio",
+      "Debemos hacer el bien a los demás tan naturalmente como un caballo corre, una abeja hace miel o una viña da uvas. - Marco Aurelio",
+      "La adversidad no es una desgracia, antes bien, el sufrirla con grandeza de ánimo es una dicha. - Marco Aurelio",
+      "No desprecies la muerte, sino acéptala de buen agrado, porque forma parte de lo establecido. - Marco Aurelio",
+      "Recibe sin orgullo, despréndete sin apego. - Marco Aurelio",
+      "Si te afliges por alguna causa externa, no es ella lo que te importuna, sino el juicio que tú haces de ella. Y borrar este juicio, de ti depende. - Marco Aurelio",
+      "Los deseos conducen a la permanente preocupación y decepción, ya que todo lo que se desea de este mundo es miserable y corrupto. - Marco Aurelio",
+      "Concibe sin cesar el mundo como un ser viviente único, que contiene una sola sustancia y un alma única, y cómo todo se refiere a una sola facultad de percibir, la suya, y cómo todo lo hace con un solo impulso, y cómo todo es responsable solidariamente de todo lo que acontece, y cuál es la trama y contextura. - Marco Aurelio",
+      "Te queda muy poco tiempo de vida. Vive, pues, como en una montaña, ya que importa poco vivir aquí o allá si se vive en el mundo como en una ciudad. - Marco Aurelio",
+      "La muerte, como el nacimiento, es un misterio de la naturaleza, combinación de ciertos elementos (y disolución) en ellos mismos. - Marco Aurelio",
+      "Te embarcaste, surcaste mares, atracaste: ¡desembarca! - Marco Aurelio",
+      "Mira bien dentro de ti. Allí está la fuente del bien, jamás exhausta si la vas ahondando. - Marco Aurelio",
+      "El universo cambia; nuestra vida es lo que nuestros pensamientos hacen de ella. - Marco Aurelio",
+      "No pienses que vas a fallar en el camino de la virtud; el éxito consiste en perseverar a pesar de las dificultades. - Marco Aurelio",
+      "Las cosas que tienes ahora no son las mismas que tanto deseabas en el pasado, pero las disfrutas igualmente. - Marco Aurelio",
+      "La perfección no es alcanzable, pero si perseguimos la excelencia, podemos acercarnos a ella. - Marco Aurelio",
+      "Solo el presente es nuestro, el pasado ha quedado atrás y el futuro aún no ha llegado. - Marco Aurelio",
+      "Cuanto más difícil es la lucha, más glorioso es el triunfo. - Marco Aurelio",
+      "La mente es como el agua, cuando está calmada, refleja el mundo con claridad. - Marco Aurelio",
+      "La alegría no está en las cosas, está en nosotros. - Marco Aurelio",
+      "El fracaso es una oportunidad para comenzar de nuevo con más inteligencia. - Marco Aurelio",
+      "La clave del cambio está en desatar tu potencial y dejar que sea tu acción la que hable por ti. - Marco Aurelio",
+      "No eres lo que te sucede, sino cómo respondes a lo que te sucede. - Marco Aurelio",
+      "La serenidad es el resultado de aceptar las cosas que no puedes cambiar y actuar con valor sobre las que sí puedes. - Marco Aurelio",
+      "No hay mejor lugar para encontrar fuerza que en tu propia alma, pues allí reside lo eterno. - Marco Aurelio",
+      "El sufrimiento muchas veces no proviene del hecho en sí, sino de la interpretación que hacemos de él. - Marco Aurelio",
+      "Sé tolerante con los demás y estricto contigo mismo. - Marco Aurelio",
+      "La mejor victoria es vencer sin combatir. Si somos lo suficientemente inteligentes no deberemos combatir para salir airosos de un problema. -Sun Tzu",
+      "Si utilizas al enemigo para derrotar al enemigo, serás poderoso en cualquier lugar a donde vayas. Saber enemistar a terceros nos puede hacer alcanzar la victoria sin mover ni un solo dedo. -Sun Tzu",
+      "Llévalos a un punto del que no puedan salir, y morirán antes de poder escapar. Sun Tzu nos habla sobre la importancia de rodear a nuestros enemigos. -Sun Tzu",
+      "Las armas son instrumentos fatales que solamente deben ser utilizadas cuando no hay otra alternativa. Para alcanzar la victoria no siempre será necesario el uso de la fuerza bruta. -Sun Tzu",
+      "Cuando se está cerca, se debe parecer lejos, cuando se está lejos, se debe parecer cerca. Se muestran carnadas para incitar al enemigo. Se finge desorden y se lo aplasta. Debemos desorientar a nuestro enemigo para poder vencerlo. -Sun Tzu",
+      "Un ejército victorioso gana primero y entabla la batalla después; un ejército derrotado lucha primero e intenta obtener la victoria después. La actitud con la que lleguemos a la batalla determinará en gran medida nuestro éxito. -Sun Tzu",
+      "Si quieres fingir cobardía para conocer la estrategia de los adversarios, primero tienes que ser extremadamente valiente, porque sólo entonces puedes actuar como tímido de manera artificial. Fingir cobardía nos puede llevar hacia una muerte prematura, por ello se ha de ser muy valiente para utilizar esta táctica. -Sun Tzu",
+      "Haz que los adversarios vean como extraordinario lo que es ordinario para ti; haz que vean como ordinario lo que es extraordinario para ti. Saber jugar nuestras bazas es algo sumamente importante en la táctica militar.",
+      "Hay que comparar cuidadosamente el ejército opositor con el propio para saber dónde la fuerza es superabundante y dónde deficiente. Ver las flaquezas de nuestro adversario y poder ocultar las propias, nos permitirá alcanzar la victoria en el campo de batalla. -Sun Tzu",
+      "Lo supremo en el arte de la guerra consiste en someter al enemigo sin darle batalla. Mucho antes de que se lance la primera flecha, la guerra ya habrá comenzado.",
+      "La peor táctica es atacar a una ciudad. Asediar, acorralar a una ciudad sólo se lleva a cabo como último recurso. Las bajas civiles nunca son necesarias.",
+      "Si tus fuerzas están en orden mientras que las suyas están inmersas en el caos, si tú y tus fuerzas están con ánimo y ellos desmoralizados, entonces, aunque sean más numerosos, puedes entrar en batalla. Si tus soldados, tus fuerzas, tu estrategia y tu valor son menores que las de tu adversario, entonces debes retirarte y buscar una salida. -Sun Tzu",
+      "Maniobrar con un ejército es ventajoso. Maniobrar con una multitud indisciplinada, es peligroso. Para poder dirigir un ejército en el campo de batalla, este debe haber sido disciplinado anteriormente. -Sun Tzu",
+      "Los generales que conocen las variables posibles para aprovecharse del terreno saben cómo manejar las fuerzas armadas. Si los generales no saben adaptarse de manera ventajosa, aunque conozcan el terreno, no pueden aprovecharse de él. -Sun Tzu",
+      "No presiones a un enemigo desesperado. Un animal agotado seguirá luchando, pues esa es la ley de la naturaleza. Debemos permitir a nuestros enemigos un camino de huida, pues se rendirán antes. -Sun Tzu",
+      "Para que perciban las ventajas de derrotar al enemigo, deben también obtener sus recompensas. Recompensar a nuestros soldados es vital para el buen funcionamiento de un ejército. -Sun Tzu",
+      "Hacerte invencible significa conocerte a ti mismo. Cuando conocemos nuestras carencias sabemos cómo corregirlas y aprovecharlas a nuestro favor. -Sun Tzu",
+      "Mantén a tus amigos cerca y a tus enemigos aún más cerca. Tener a nuestros amigos cerca nos permitirá conocerlos a fondo y detectar sus flaquezas. -Sun Tzu",
+      "La invencibilidad es una cuestión de defensa, la vulnerabilidad es una cuestión de ataque. Si sabemos defendernos jamás seremos derrotados. -Sun Tzu",
+      "Incluso la mejor espada si se deja sumergida en agua salada finalmente se oxidará. Con el pasar de los años todos perdemos nuestras cualidades en lo que a la guerra se refiere. -Sun Tzu",
+      "Cuando el enemigo esté relajado hazlo esforzarse. Cuando esté saciado, hazlo sentir hambre. Cuando esté asentado hazlo moverse. Sembrar el desconcierto en nuestro adversario le llevará a la derrota. -Sun Tzu",
+      "Lo que los antiguos llamaban un luchador astuto es aquel que no sólo gana, sino que resalta por ganar con sencillez. Una victoria rápida y sencilla es vista como más fulminante por los adversarios. -Sun Tzu",
+      "Rápido como el viento, silencioso como el bosque, raudo y devastador como el fuego, inmóvil como una montaña. Sun Tzu nos habla sobre las cualidades de cualquier buen ejército. -Sun Tzu",
+      "La oportunidad de asegurarnos contra la derrota está en nuestras propias manos, pero la oportunidad de derrotar al enemigo la provee él mismo. Todos podemos cerrarnos en banda durante una batalla, pero de esta forma nunca conseguiremos la victoria. -Sun Tzu",
+      "Mira por tus soldados como miras por un recién nacido; así estarán dispuestos a seguirte hasta los valles más profundos; cuida de tus soldados como cuidas de tus hijos y morirán gustosamente contigo. -Sun Tzu",
+      "Si tu enemigo se toma las cosas con tranquilidad, no le des tregua. Si sus fuerzas están unidas, sepáralas. Atácalo allí donde no esté preparado, aparece donde no te espere. Debemos anticiparnos al enemigo para que no pueda prever nuestros ataques. -Sun Tzu",
+      "Las ruedas de la justicia giran lentamente pero giran bien. La justicia más tarde o más temprano alcanza su objetivo. -Sun Tzu",
+      "Si envías refuerzos a todas partes, serás débil en todas partes. Utilizar nuestros soldados de forma eficaz es algo difícil. -Sun Tzu",
+      "Ganará quien sabe cuándo luchar y cuándo no luchar. Saber entablar las batallas es crucial; debemos luchar solo cuando las condiciones nos sean propicias. -Sun Tzu",
+      "Aquel que puede modificar sus tácticas en función de su oponente y así conseguir la victoria podrá ser llamado capitán nacido del cuerno del cielo. Sabernos adaptar a nuestros oponentes es fundamental. -Sun Tzu",
+      "Los buenos guerreros hacen que los adversarios vengan a ellos, y de ningún modo se dejan atraer fuera de su fortaleza. No debemos dejar que nuestros enemigos nos lleven a su terreno. -Sun Tzu"
+    ];
 
-function mostrarFrase() {
-  const indice = Math.floor(Math.random() * frases.length);
-  document.getElementById("frase-animo").textContent = frases[indice];
-}
+    function mostrarFrase() {
+      const indice = Math.floor(Math.random() * frases.length);
+      document.getElementById("frase-animo").textContent = frases[indice];
+    }
 
-// Mostrar una frase al cargar la página
-mostrarFrase();
+    // Mostrar una frase al cargar la página
+    mostrarFrase();
 
   </script>
 
